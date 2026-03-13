@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Iron Pulse Gym</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<style>
+
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1>IronPulse</h1>
+
+<ul>
+<li><a href="#services">Services</a></li>
+<li><a href="#trainers">Trainers</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+<h2>Build Your <span>Perfect Body</span></h2>
+<p>Join the strongest fitness community</p>
+<button onclick="scrollToSection()">Join Now</button>
+</div>
+</section>
+
+<section class="stats">
+<div class="stat">
+<h2 class="counter" data-target="1200">0</h2>
+<p>Members</p>
+</div>
+
+<div class="stat">
+<h2 class="counter" data-target="25">0</h2>
+<p>Trainers</p>
+</div>
+
+<div class="stat">
+<h2 class="counter" data-target="15">0</h2>
+<p>Years Experience</p>
+</div>
+</section>
+
+<section class="services" id="services">
+<h2>Our Services</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Weight Training</h3>
+<p>Professional equipment and trainers.</p>
+</div>
+
+<div class="card">
+<h3>Cardio Training</h3>
+<p>Modern cardio machines and guidance.</p>
+</div>
+
+<div class="card">
+<h3>Personal Coaching</h3>
+<p>One-on-one training sessions.</p>
+</div>
+
+</div>
+</section>
+
+<section class="trainers" id="trainers">
+<h2>Our Trainers</h2>
+
+<div class="trainer-grid">
+
+<div class="trainer">
+<img src="https://images.unsplash.com/photo-1605296867424-35fc25c9212a">
+<h3>Alex Carter</h3>
+</div>
+
+<div class="trainer">
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61">
+<h3>Sophia Lee</h3>
+</div>
+
+<div class="trainer">
+<img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e">
+<h3>Mike Stone</h3>
+</div>
+
+</div>
+</section>
+
+<section class="pricing" id="pricing">
+
+<h2>Membership Plans</h2>
+
+<div class="price-grid">
+
+<div class="price-card">
+<h3>Basic</h3>
+<div class="price">$29</div>
+<p>Gym Access</p>
+<p>Basic Equipment</p>
+</div>
+
+<div class="price-card">
+<h3>Pro</h3>
+<div class="price">$49</div>
+<p>All Equipment</p>
+<p>Trainer Support</p>
+</div>
+
+<div class="price-card">
+<h3>Elite</h3>
+<div class="price">$79</div>
+<p>Personal Trainer</p>
+<p>Diet Plan</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="contact" id="contact">
+
+<h2>Contact Us</h2>
+
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea placeholder="Message"></textarea>
+<button class="submit">Send Message</button>
+</form>
+
+</section>
+
+<footer>
+<p>© 2026 IronPulse Gym</p>
+</footer>
+
+<script>
+/* COUNTER ANIMATION */
+const counters=document.querySelectorAll('.counter');
+
+counters.forEach(counter=>{
+counter.innerText='0';
+
+const update=()=>{
+const target=+counter.getAttribute('data-target');
+const c=+counter.innerText;
+
+const increment=target/200;
+
+if(c<target){
+counter.innerText=Math.ceil(c+increment);
+setTimeout(update,10);
+}
+else{
+counter.innerText=target;
+}
+}
+
+update();
+})
+
+/* BUTTON SCROLL */
+
+function scrollToSection(){
+document.querySelector('#pricing').scrollIntoView({
+behavior:'smooth'
+})
+}
+
+
+</script>
+
+
+
+</body>
+</html>
